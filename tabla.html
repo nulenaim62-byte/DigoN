@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Preguntas del Instrumento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            padding: 20px 30px;
+            background: #fff3e0;
+            border-bottom: 1px solid #ffe0b2;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #ff8c00;
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: #fff3e0;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(255, 140, 0, 0.1);
+        }
+
+        tbody tr.hidden {
+            display: none;
+        }
+
+        td {
+            padding: 15px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            color: #ff8c00;
+            text-align: center;
+            width: 60px;
+        }
+
+        .tipo-respuesta {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tipo-cerrada {
+            background: #fff3e0;
+            color: #ff8c00;
+        }
+
+        .tipo-abierta {
+            background: #ffe0b2;
+            color: #f57c00;
+        }
+
+        .clasificacion {
+            font-style: italic;
+            color: #666;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 16px;
+            display: none;
+        }
+
+        .stats {
+            padding: 20px 30px;
+            background: #fff3e0;
+            border-top: 1px solid #ffe0b2;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff8c00;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #f57c00;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔹 Tabla de Preguntas del Instrumento</h1>
+            <p>Cuestionario de Investigación - Producto DigoN</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar preguntas...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="questionsTable">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Pregunta</th>
+                        <th>Tipo de Respuesta</th>
+                        <th>Clasificación Específica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>¿Con qué frecuencia consumes productos naturales o saludables?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Determinación de la frecuencia</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>¿Has probado productos con miel, limón o jengibre para fortalecer tus defensas?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Dicotómica (Sí/No)</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>¿Qué tanto te atrae la idea de consumir gomitas como alternativa a jarabes o cápsulas?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Escala de calificación (Actitud/Atractivo)</span></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>¿Qué tan familiar te resultan los ingredientes miel, limón y jengibre?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Escala de calificación (Familiaridad)</span></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>¿Qué tan importante te parece que un producto para fortalecer las defensas sea natural?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Escala de calificación (Importancia)</span></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>¿Qué presentación preferirías para un producto natural como DigoN? (Selecciona todas las que apliquen)</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Pregunta de checklist (lista de verificación)</span></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>¿Qué tan probable es que pruebes un producto como DigoN?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Escala de calificación (Probabilidad de uso)</span></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>¿Qué factor influiría más en tu decisión de compra de DigoN?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Selección determinante (opción múltiple simple)</span></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>¿Qué tan dispuesto/a estarías a pagar un precio ligeramente mayor por ser un producto natural?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Escala de calificación (Disposición de pago)</span></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>¿Qué tan probable es que recomiendes DigoN si cumple tus expectativas?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Escala de calificación (Intención de recomendación)</span></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>¿Qué sugerencias o mejoras propondrías para hacer DigoN más atractivo?</td>
+                        <td><span class="tipo-respuesta tipo-abierta">Respuesta abierta</span></td>
+                        <td><span class="clasificacion">No estructurada (Exploratoria)</span></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>¿Qué grupo consideras más adecuado para consumir DigoN (niños, adultos, familia)?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Pregunta filtro / Selección determinante</span></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>¿Qué formato de producto natural te genera más confianza (gomitas, cápsulas, jarabes, infusiones)?</td>
+                        <td><span class="tipo-respuesta tipo-cerrada">Respuesta cerrada</span></td>
+                        <td><span class="clasificacion">Pregunta pivote (Preferencia de formato)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="no-results" id="noResults">
+                No se encontraron resultados para tu búsqueda
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalQuestions">13</div>
+                <div class="stat-label">Total Preguntas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="closedQuestions">12</div>
+                <div class="stat-label">Respuestas Cerradas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="openQuestions">1</div>
+                <div class="stat-label">Respuestas Abiertas</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('questionsTable');
+        const tbody = table.querySelector('tbody');
+        const rows = tbody.querySelectorAll('tr');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+                table.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                table.style.display = 'table';
+            }
+        });
+
+        // Efecto hover mejorado
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.01)';
+            });
+            
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

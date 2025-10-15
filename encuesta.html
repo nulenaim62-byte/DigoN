@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigoN - Encuesta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #fff5e6 0%, #fff0d9 50%, #fff5e6 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(to right, #ff8c00, #ffa500);
+            border-radius: 1.5rem 1.5rem 0 0;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            color: white;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-title h1 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            color: #fff3e0;
+        }
+
+        .section-counter {
+            text-align: right;
+        }
+
+        .section-number {
+            font-size: 1.875rem;
+            font-weight: bold;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+        }
+
+        .progress-container {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #ffd180;
+            border-radius: 9999px;
+            height: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background-color: white;
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .content {
+            background: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            min-height: 500px;
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 2rem;
+        }
+
+        .intro-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .intro-header {
+            text-align: center;
+        }
+
+        .intro-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: #15803d;
+            margin-bottom: 0.5rem;
+        }
+
+        .intro-subtitle {
+            font-size: 1.25rem;
+            color: #4b5563;
+        }
+
+        .info-box {
+            background: linear-gradient(to right, #fff3e0, #ffe0b2);
+            border-left: 4px solid #ff9800;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-box p {
+            font-size: 1.125rem;
+            color: #1f2937;
+            line-height: 1.75;
+        }
+
+        .info-box strong {
+            color: #f57c00;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #ffe0b2;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            transition: box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-content {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .feature-emoji {
+            font-size: 1.5rem;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .feature-description {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .question-container {
+            margin-bottom: 2.5rem;
+        }
+
+        .question-label {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 0.5rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .option-label:hover {
+            background: #fff3e0;
+        }
+
+        .option-label.selected {
+            background: #ffe0b2;
+            border-color: #ff9800;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-input {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: #ff9800;
+        }
+
+        .option-emoji {
+            font-size: 1.5rem;
+            margin-left: 0.75rem;
+        }
+
+        .option-text {
+            color: #1f2937;
+            font-weight: 500;
+            margin-left: 0.75rem;
+        }
+
+        .scale-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .scale-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .scale-button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .scale-button:hover {
+            background: #e5e7eb;
+        }
+
+        .scale-button.selected {
+            background: #ff8c00;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .scale-emoji {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .text-input,
+        .textarea-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .text-input:focus,
+        .textarea-input:focus {
+            outline: none;
+            border-color: #ff9800;
+        }
+
+        .textarea-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            border-radius: 0.5rem;
+            color: #b91c1c;
+        }
+
+        .footer {
+            background: white;
+            border-radius: 0 0 1.5rem 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-back {
+            background: #4b5563;
+            color: white;
+        }
+
+        .btn-back:hover:not(:disabled) {
+            background: #374151;
+        }
+
+        .btn-back:disabled {
+            background: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .btn-next {
+            background: #ff8c00;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-next:hover {
+            background: #f57c00;
+        }
+
+        .btn-download {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #1d4ed8;
+        }
+
+        .survey-footer {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .thankyou-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .thankyou-emoji {
+            font-size: 5rem;
+        }
+
+        .thankyou-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: #f57c00;
+        }
+
+        .thankyou-subtitle {
+            font-size: 1.25rem;
+            color: #374151;
+        }
+
+        .completion-box {
+            background: linear-gradient(to right, #fff3e0, #ffe0b2);
+            border: 2px solid #ffd180;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .completion-check {
+            font-size: 1.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .completion-title {
+            color: #e65100;
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .completion-text {
+            color: #f57c00;
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .ingredient-card {
+            background: #fff3e0;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .ingredient-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .ingredient-name {
+            font-weight: bold;
+            color: #e65100;
+        }
+
+        .ingredient-description {
+            font-size: 0.75rem;
+            color: #4b5563;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .checkbox-text-input {
+            margin-top: 0.75rem;
+            margin-left: 2.75rem;
+            width: calc(100% - 2.75rem);
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scale-buttons {
+                flex-wrap: wrap;
+            }
+
+            .scale-button {
+                min-width: calc(20% - 0.6rem);
+            }
+
+            .ingredients-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-title h1 {
+                font-size: 1.75rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div class="header-title">
+                    <h1>DigoN 🍯</h1>
+                    <p class="header-subtitle">Naturalmente saludable</p>
+                </div>
+                <div class="section-counter" id="sectionCounter">
+                    <div class="section-number" id="currentSectionNumber"></div>
+                    <div class="section-label" id="totalSectionsLabel"></div>
+                </div>
+            </div>
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text"><span id="progressPercent">0</span>% completado</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2 class="section-title" id="sectionTitle"></h2>
+            <div id="contentArea"></div>
+        </div>
+
+        <div class="footer">
+            <button class="btn btn-back" id="btnBack" onclick="handleBack()">
+                <span>←</span>
+                Anterior
+            </button>
+            <button class="btn btn-next" id="btnNext" onclick="handleNext()">
+                <span id="btnNextText">Siguiente</span>
+                <span id="btnNextIcon">→</span>
+            </button>
+        </div>
+
+        <div class="survey-footer">
+            <p>🔒 Respuestas anónimas y seguras</p>
+            <p>Proyecto Académico • Universidad 2025</p>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 0;
+        let responses = {};
+        let errors = {};
+        let startTime = Date.now();
+        let allResponses = [];
+
+        const sections = [
+            {
+                id: 0,
+                title: "Introducción",
+                type: "intro",
+                content: `
+                    <div class="intro-content">
+                        <div class="intro-header">
+                            <div class="intro-emoji">🍯</div>
+                            <h2 class="intro-title">¡Hola!</h2>
+                            <p class="intro-subtitle">Gracias por participar en esta encuesta organizada por Juan Arzuza y Yebrail Caballero</p>
+                        </div>
+                        
+                        <div class="info-box">
+                            <p>Estamos validando <strong>DigoN</strong>, unas gomitas con 
+                            <span style="font-weight: 600; color: #ca8a04;">miel</span>, 
+                            <span style="font-weight: 600; color: #d97706;">limón</span> y 
+                            <span style="font-weight: 600; color: #ea580c;">jengibre</span> pensadas para fortalecer las defensas.</p>
+                        </div>
+
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-content">
+                                    <div class="feature-emoji">🔒</div>
+                                    <div>
+                                        <h3 class="feature-title">100% Anónimo</h3>
+                                        <p class="feature-description">Tus respuestas son confidenciales</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-content">
+                                    <div class="feature-emoji">🎓</div>
+                                    <div>
+                                        <h3 class="feature-title">Fines Académicos</h3>
+                                        <p class="feature-description">Proyecto universitario</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="feature-content">
+                                    <div class="feature-emoji">⏱️</div>
+                                    <div>
+                                        <h3 class="feature-title">Solo 3 minutos</h3>
+                                        <p class="feature-description">Rápido y fácil</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="feature-content">
+                                    <div class="feature-emoji">💡</div>
+                                    <div>
+                                        <h3 class="feature-title">Tu opinión cuenta</h3>
+                                        <p class="feature-description">Ayúdanos a mejorar</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 1,
+                title: "Filtro Inicial - Hábitos de Consumo",
+                questions: [
+                    {
+                        id: "q1",
+                        text: "¿Con qué frecuencia consumes productos naturales o saludables?",
+                        type: "radio",
+                        required: true,
+                        options: [
+                            { value: "daily", label: "A diario", emoji: "🌟" },
+                            { value: "weekly", label: "Varias veces por semana", emoji: "✅" },
+                            { value: "occasionally", label: "Ocasionalmente", emoji: "🔄" },
+                            { value: "rarely", label: "Casi nunca", emoji: "❌" }
+                        ]
+                    },
+                    {
+                        id: "q2",
+                        text: "¿Has probado productos con miel, limón o jengibre para fortalecer tus defensas?",
+                        type: "radio",
+                        required: true,
+                        options: [
+                            { value: "yes", label: "Sí, los he probado", emoji: "✓" },
+                            { value: "no", label: "No, nunca", emoji: "○" }
+                        ]
+                    },
+                    {
+                        id: "q3",
+                        text: "¿Qué tipo de formato prefieres? (Puedes seleccionar varios)",
+                        type: "checkbox",
+                        required: false,
+                        options: [
+                            { value: "gummies", label: "Gomitas", emoji: "🍬" },
+                            { value: "syrup", label: "Jarabes", emoji: "🥤" },
+                            { value: "capsules", label: "Cápsulas", emoji: "💊" },
+                            { value: "infusions", label: "Infusiones", emoji: "☕" },
+                            { value: "other", label: "Otros", emoji: "📝", hasText: true }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Conocimiento y Percepción del Producto",
+                questions: [
+                    {
+                        id: "q4",
+                        text: "¿Qué tan familiar te resultan los ingredientes: miel, limón y jengibre?",
+                        type: "scale",
+                        required: true,
+                        min: 1,
+                        max: 5,
+                        labels: ["Nada familiar", "Muy familiar"],
+                        emojis: ["😕", "🤔", "😐", "🙂", "😊"]
+                    },
+                    {
+                        id: "q5",
+                        text: "¿Qué tan atractiva te parece la idea de unas gomitas naturales?",
+                        type: "scale",
+                        required: true,
+                        min: 1,
+                        max: 5,
+                        labels: ["Nada atractiva", "Muy atractiva"],
+                        emojis: ["😞", "😕", "😐", "🙂", "🤩"]
+                    },
+                    {
+                        id: "q6",
+                        text: "¿Qué preferirías?",
+                        type: "radio",
+                        required: true,
+                        options: [
+                            { value: "gummies", label: "Gomitas", emoji: "🍬" },
+                            { value: "syrup", label: "Jarabe", emoji: "🥤" },
+                            { value: "indifferent", label: "Me da igual", emoji: "🤷" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Intención y Disposición de Compra",
+                questions: [
+                    {
+                        id: "q7",
+                        text: "¿Estarías dispuesto/a a probar DigoN?",
+                        type: "radio",
+                        required: true,
+                        options: [
+                            { value: "yes", label: "Sí, me interesa", emoji: "✅" },
+                            { value: "no", label: "No me interesa", emoji: "❌" },
+                            { value: "maybe", label: "Tal vez", emoji: "🤔" }
+                        ]
+                    },
+                    {
+                        id: "q8",
+                        text: "¿Qué factor influiría MÁS en tu decisión de compra?",
+                        type: "radio",
+                        required: true,
+                        options: [
+                            { value: "price", label: "Precio accesible", emoji: "💰" },
+                            { value: "natural", label: "Ingredientes naturales", emoji: "🌿" },
+                            { value: "taste", label: "Sabor agradable", emoji: "😋" },
+                            { value: "recommendation", label: "Recomendación", emoji: "👨‍⚕️" },
+                            { value: "packaging", label: "Presentación", emoji: "📦" }
+                        ]
+                    },
+                    {
+                        id: "q9",
+                        text: "¿Cuánto pagarías por 30 gomitas DigoN?",
+                        type: "radio",
+                        required: true,
+                        options: [
+                            { value: "under10", label: "Menos de $10.000", emoji: "💵" },
+                            { value: "10to15", label: "$10.000 - $15.000", emoji: "💵💵" },
+                            { value: "15to20", label: "$15.000 - $20.000", emoji: "💵💵💵" },
+                            { value: "over20", label: "Más de $20.000", emoji: "💵💵💵💵" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Tu Opinión Libre",
+                questions: [
+                    {
+                        id: "q10",
+                        text: "¿Qué esperas de un producto natural como DigoN?",
+                        type: "text",
+                        required: false,
+                        placeholder: "Ej: Que sea efectivo, buen sabor, accesible..."
+                    },
+                    {
+                        id: "q11",
+                        text: "¿Qué mejorarías o te gustaría que tuviera?",
+                        type: "textarea",
+                        required: false,
+                        placeholder: "Comparte tus ideas y sugerencias..."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Datos Demográficos",
+                questions: [
+                    {
+                        id: "q12",
+                        text: "Rango de edad",
+                        type: "radio",
+                        required: true,
+                        options: [
+                            { value: "under18", label: "Menos de 18", emoji: "👶" },
+                            { value: "18to25", label: "18-25 años", emoji: "👨‍🎓" },
+                            { value: "26to35", label: "26-35 años", emoji: "👨‍💼" },
+                            { value: "36to45", label: "36-45 años", emoji: "👨‍🦰" },
+                            { value: "over45", label: "Más de 45", emoji: "👴" }
+                        ]
+                    },
+                    {
+                        id: "q13",
+                        text: "Género",
+                        type: "radio",
+                        required: false,
+                        options: [
+                            { value: "female", label: "Femenino", emoji: "♀️" },
+                            { value: "male", label: "Masculino", emoji: "♂️" },
+                            { value: "other", label: "Prefiero no decir", emoji: "🤐" }
+                        ]
+                    },
+                    {
+                        id: "q14",
+                        text: "Ciudad o región",
+                        type: "text",
+                        required: false,
+                        placeholder: "Ej: Barranquilla, Atlántico"
+                    },
+                    {
+                        id: "q15",
+                        text: "Email (opcional - para resultados)",
+                        type: "email",
+                        required: false,
+                        placeholder: "tu@email.com"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "¡Muchas Gracias!",
+                type: "thankyou",
+                content: `
+                    <div class="thankyou-content">
+                        <div class="thankyou-emoji">🎉</div>
+                        <h2 class="thankyou-title">¡Gracias por tu tiempo!</h2>
+                        <p class="thankyou-subtitle">Tu opinión es fundamental para mejorar DigoN</p>
+                        
+                        <div class="completion-box">
+                            <div class="completion-check">✓</div>
+                            <p class="completion-title">Encuesta completada</p>
+                            <p class="completion-text">Respuestas registradas de forma anónima</p>
+                        </div>
+
+                        <div class="ingredients-grid">
+                            <div class="ingredient-card">
+                                <div class="ingredient-emoji">🍯</div>
+                                <div class="ingredient-name">Miel</div>
+                                <div class="ingredient-description">Natural</div>
+                            </div>
+                            <div class="ingredient-card">
+                                <div class="ingredient-emoji">🍋</div>
+                                <div class="ingredient-name">Limón</div>
+                                <div class="ingredient-description">Vitamina C</div>
+                            </div>
+                            <div class="ingredient-card" style="background: #fed7aa;">
+                                <div class="ingredient-emoji">🫚</div>
+                                <div class="ingredient-name" style="color: #9a3412;">Jengibre</div>
+                                <div class="ingredient-description">Natural</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        function updateUI() {
+            const section = sections[currentSection];
+            document.getElementById('sectionTitle').textContent = section.title;
+
+            // Update progress bar
+            if (currentSection > 0 && currentSection < sections.length - 1) {
+                document.getElementById('sectionCounter').style.display = 'block';
+                document.getElementById('progressContainer').style.display = 'block';
+                
+                const totalSections = sections.filter(s => s.type !== 'intro' && s.type !== 'thankyou').length;
+                document.getElementById('currentSectionNumber').textContent = currentSection;
+                document.getElementById('totalSectionsLabel').textContent = `de ${totalSections}`;
+                
+                const progress = Math.round((currentSection / totalSections) * 100);
+                document.getElementById('progressPercent').textContent = progress;
+                document.getElementById('progressFill').style.width = progress + '%';
+            } else {
+                document.getElementById('sectionCounter').style.display = 'none';
+                document.getElementById('progressContainer').style.display = 'none';
+            }
+
+            // Update content
+            if (section.content) {
+                document.getElementById('contentArea').innerHTML = section.content;
+            } else if (section.questions) {
+                renderQuestions(section.questions);
+            }
+
+            // Update buttons
+            document.getElementById('btnBack').disabled = currentSection === 0;
+            
+            if (currentSection === sections.length - 1) {
+                document.getElementById('btnNext').className = 'btn btn-download';
+                document.getElementById('btnNext').onclick = exportToJSON;
+                document.getElementById('btnNextText').innerHTML = '<span>📥</span> Descargar Respuestas';
+                document.getElementById('btnNextIcon').style.display = 'none';
+            } else {
+                document.getElementById('btnNext').className = 'btn btn-next';
+                document.getElementById('btnNext').onclick = handleNext;
+                if (currentSection === sections.length - 2) {
+                    document.getElementById('btnNextText').innerHTML = '<span>✓</span> Enviar';
+                    document.getElementById('btnNextIcon').style.display = 'none';
+                } else {
+                    document.getElementById('btnNextText').textContent = 'Siguiente';
+                    document.getElementById('btnNextIcon').style.display = 'inline';
+                    document.getElementById('btnNextIcon').textContent = '→';
+                }
+            }
+        }
+
+        function renderQuestions(questions) {
+            let html = '';
+            questions.forEach(question => {
+html += `<div class="question-container" data-question-id="${question.id}">`;
+                html += `<label class="question-label">
+                    ${question.text}
+                    ${question.required ? '<span class="required">*</span>' : ''}
+                </label>`;
+
+                if (question.type === 'radio') {
+                    html += '<div class="options-container">';
+                    question.options.forEach(option => {
+                        const isSelected = responses[question.id] === option.value;
+                        html += `
+                            <label class="option-label ${isSelected ? 'selected' : ''}" onclick="handleRadioChange('${question.id}', '${option.value}')">
+                                <input type="radio" class="option-input" name="${question.id}" value="${option.value}" ${isSelected ? 'checked' : ''}>
+                                <span class="option-emoji">${option.emoji}</span>
+                                <span class="option-text">${option.label}</span>
+                            </label>
+                        `;
+                    });
+                    html += '</div>';
+                }
+
+                if (question.type === 'checkbox') {
+                    html += '<div class="options-container">';
+                    question.options.forEach(option => {
+                        const value = responses[question.id] || {};
+                        const isChecked = value[option.value] || false;
+                        html += `
+                            <div>
+                                <label class="option-label ${isChecked ? 'selected' : ''}" onclick="handleCheckboxChange('${question.id}', '${option.value}')">
+                                    <input type="checkbox" class="option-input" ${isChecked ? 'checked' : ''}>
+                                    <span class="option-emoji">${option.emoji}</span>
+                                    <span class="option-text">${option.label}</span>
+                                </label>
+                                ${option.hasText && isChecked ? `
+                                    <input type="text" 
+                                           class="text-input checkbox-text-input" 
+                                           placeholder="Especifica..."
+                                           value="${value[option.value + '_text'] || ''}"
+                                           oninput="handleCheckboxTextChange('${question.id}', '${option.value}', this.value)">
+                                ` : ''}
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+
+                if (question.type === 'scale') {
+                    html += '<div class="scale-container">';
+                    html += '<div class="scale-buttons">';
+                    for (let i = question.min; i <= question.max; i++) {
+                        const isSelected = responses[question.id] === i;
+                        const emojiIndex = i - question.min;
+                        html += `
+                            <button class="scale-button ${isSelected ? 'selected' : ''}" 
+                                    onclick="handleScaleChange('${question.id}', ${i})">
+                                <div class="scale-emoji">${question.emojis[emojiIndex]}</div>
+                                <div>${i}</div>
+                            </button>
+                        `;
+                    }
+                    html += '</div>';
+                    html += `
+                        <div class="scale-labels">
+                            <span>${question.labels[0]}</span>
+                            <span>${question.labels[1]}</span>
+                        </div>
+                    `;
+                    html += '</div>';
+                }
+
+                if (question.type === 'text') {
+                    html += `
+                        <input type="text" 
+                               class="text-input" 
+                               placeholder="${question.placeholder || ''}"
+                               value="${responses[question.id] || ''}"
+                               oninput="handleTextChange('${question.id}', this.value)">
+                    `;
+                }
+
+                if (question.type === 'email') {
+                    html += `
+                        <input type="email" 
+                               class="text-input" 
+                               placeholder="${question.placeholder || ''}"
+                               value="${responses[question.id] || ''}"
+                               oninput="handleTextChange('${question.id}', this.value)">
+                    `;
+                }
+
+                if (question.type === 'textarea') {
+                    html += `
+                        <textarea class="textarea-input" 
+                                  placeholder="${question.placeholder || ''}"
+                                  oninput="handleTextChange('${question.id}', this.value)">${responses[question.id] || ''}</textarea>
+                    `;
+                }
+
+                if (errors[question.id]) {
+                    html += `
+                        <div class="error-message">
+                            <span>⚠️</span>
+                            <span>${errors[question.id]}</span>
+                        </div>
+                    `;
+                }
+
+                html += '</div>';
+            });
+
+            document.getElementById('contentArea').innerHTML = html;
+        }
+
+        function handleRadioChange(questionId, value) {
+            responses[questionId] = value;
+            errors[questionId] = null;
+            updateUI();
+        }
+
+        function handleCheckboxChange(questionId, optionValue) {
+            if (!responses[questionId]) {
+                responses[questionId] = {};
+            }
+            responses[questionId][optionValue] = !responses[questionId][optionValue];
+            errors[questionId] = null;
+            updateUI();
+        }
+
+        function handleCheckboxTextChange(questionId, optionValue, text) {
+            if (!responses[questionId]) {
+                responses[questionId] = {};
+            }
+            responses[questionId][optionValue + '_text'] = text;
+        }
+
+        function handleScaleChange(questionId, value) {
+            responses[questionId] = value;
+            errors[questionId] = null;
+            updateUI();
+        }
+
+        function handleTextChange(questionId, value) {
+            responses[questionId] = value;
+            errors[questionId] = null;
+        }
+
+        function validateSection() {
+            const section = sections[currentSection];
+            if (!section.questions) return true;
+
+            errors = {};
+            let isValid = true;
+
+            section.questions.forEach(q => {
+                if (q.required && !responses[q.id]) {
+                    errors[q.id] = "Esta pregunta es obligatoria";
+                    isValid = false;
+                }
+
+                if (q.type === 'email' && responses[q.id]) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(responses[q.id])) {
+                        errors[q.id] = "Email inválido";
+                        isValid = false;
+                    }
+                }
+            });
+
+            if (!isValid) {
+                updateUI();
+            }
+
+            return isValid;
+        }
+
+        function handleNext() {
+            if (currentSection === 0) {
+                currentSection = 1;
+                updateUI();
+                return;
+            }
+
+            if (!validateSection()) {
+                return;
+            }
+
+            const section = sections[currentSection];
+            if (section.questions && responses['q1'] === 'rarely' && currentSection === 1) {
+                currentSection = 6;
+                handleSubmit();
+                updateUI();
+                return;
+            }
+
+            if (currentSection < sections.length - 1) {
+                currentSection++;
+                updateUI();
+            }
+
+            if (currentSection === sections.length - 2) {
+                handleSubmit();
+            }
+        }
+
+        function handleBack() {
+            if (currentSection > 0) {
+                currentSection--;
+                updateUI();
+            }
+        }
+
+        function handleSubmit() {
+            const endTime = Date.now();
+            const completionTime = Math.floor((endTime - startTime) / 1000);
+            
+            const submissionData = {
+                id: Date.now(),
+                responses: responses,
+                completionTime: completionTime,
+                timestamp: new Date().toLocaleString()
+            };
+
+            allResponses.push(submissionData);
+            console.log("Encuesta enviada:", submissionData);
+        }
+
+        function exportToJSON() {
+            const data = allResponses.length > 0 ? allResponses : [{ 
+                responses: responses, 
+                timestamp: new Date().toLocaleString() 
+            }];
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `DigoN_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize
+        updateUI();
+    </script>
+</body>
+</html>
